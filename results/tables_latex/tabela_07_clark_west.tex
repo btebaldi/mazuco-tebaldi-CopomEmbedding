@@ -1,0 +1,36 @@
+\begin{table}[H]
+\centering
+\caption{Teste de Clark e West: AR versus ARX}
+\label{tab:clarkwest}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Componentes & Ratio & p-valor & Ratio & p-valor & Ratio & p-valor \\
+\midrule
+PC1 & 0,9997 & [0,423] & 1,0002 & [0,441] & 1,0089 & [0,834] \\
+PC1--PC4 & 1,0848 & [0,115] & 1,0762* & [0,085] & 0,9537* & [0,041] \\
+PC1--PC10 & 1,0410* & [0,010] & 1,0367* & [0,018] & 0,8984* & [0,010] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] MSFE ratio é a razão entre o erro quadrático médio da especificação ARX e o do benchmark autorregressivo, por número de componentes principais incluídos.
+
+\par
+\noindent [2] Razões inferiores à unidade indicam erro inferior ao do benchmark.
+
+\par
+\noindent [3] O asterisco indica rejeição da hipótese de ausência de conteúdo preditivo pelo teste de Clark e West (2007) ao nível de 10\%, em teste unilateral.
+
+\par
+\noindent [4] Correção HAC de Newey e West (1987) com janela h $-$ 1. Valores-p entre colchetes.
+
+\par
+\noindent [5] A rejeição pode ocorrer com razão superior à unidade, situação que indica sinal preditivo de magnitude insuficiente para compensar, na amostra, o custo de estimação dos parâmetros adicionais.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}

@@ -1,0 +1,38 @@
+\begin{table}[H]
+\centering
+\caption{Estatísticas descritivas}
+\label{tab:descritivas}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variável & N & Média & Desv. pad. & Mínimo & Máximo \\
+\midrule
+\multicolumn{6}{l}{\textit{Painel A --- Variáveis dependentes}} \\
+\addlinespace[2pt]
+Inflação acumulada em 3 meses (\%) & 311 & 1,352 & 0,689 & -0,509 & 4,289 \\
+Inflação acumulada em 6 meses (\%) & 308 & 2,725 & 1,225 & -0,718 & 7,364 \\
+Inflação acumulada em 12 meses (\%) & 302 & 5,564 & 2,076 & 0,900 & 10,956 \\
+\midrule
+\multicolumn{6}{l}{\textit{Painel B --- Variáveis explicativas}} \\
+\addlinespace[2pt]
+IPCA dessazonalizado (\% m/m) & 314 & 0,449 & 0,277 & -0,270 & 1,660 \\
+PC1 (indicador textual) & 314 & 0,003 & 1,002 & -0,602 & 9,369 \\
+PC2 (indicador textual) & 314 & -0,093 & 1,038 & -1,654 & 2,647 \\
+PC3 (indicador textual) & 314 & 0,124 & 0,906 & -7,806 & 1,757 \\
+PC4 (indicador textual) & 314 & 0,091 & 0,940 & -3,253 & 4,717 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] A variável dependente é a variação acumulada do IPCA dessazonalizado nos h meses subsequentes, conforme definida na Seção 3.3.
+
+\par
+\noindent [2] Os componentes principais são padronizados e estimados sobre a amostra completa; o exercício de previsão fora da amostra emprega estimação recursiva, descrita na Seção 4.1.5.
+
+\par
+\noindent [3] O primeiro e o terceiro componentes apresentam distribuição assimétrica, com observações atípicas concentradas nos anos de 2000 e 2001.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}

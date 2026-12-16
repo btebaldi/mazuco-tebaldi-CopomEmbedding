@@ -1,0 +1,51 @@
+\begin{table}[H]
+\centering
+\caption{Coeficientes estimados: AR e ARX}
+\label{tab:coeficientes}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Variável & AR & ARX & AR & ARX & AR & ARX \\
+\midrule
+Constante & 0,424*** & 0,588*** & 1,240*** & 1,720*** & 3,128*** & 4,169*** \\
+IPCA L0 & 1,298*** & 1,217*** & 1,942*** & 1,712*** & 2,408*** & 1,887*** \\
+IPCA L1 & 0,655*** & 0,623*** & 0,703*** & 0,624*** & 1,499*** & 1,315*** \\
+IPCA L2 & 0,043 & 0,025 & -0,036 & -0,083 & 0,147 & -0,011 \\
+IPCA L3 & -0,309** & -0,315** & -0,482** & -0,501** & -0,250 & -0,312 \\
+IPCA L4 & -0,317** & -0,340** & -0,234 & -0,308 & 0,001 & -0,173 \\
+IPCA L5 & -0,099 & -0,134 & 0,012 & -0,097 & 0,682** & 0,458 \\
+IPCA L6 & 0,052 & 0,031 & 0,594** & 0,535** & 0,738** & 0,670** \\
+IPCA L7 & 0,335** & 0,317** & 0,723*** & 0,673*** & 0,770*** & 0,651*** \\
+IPCA L8 & 0,215 & 0,194 & 0,689*** & 0,627*** & 0,061 & -0,170 \\
+IPCA L9 & 0,461*** & 0,448*** & 0,461** & 0,431** & -0,580 & -0,814 \\
+IPCA L10 & 0,023 & 0,011 & -0,080 & -0,123 & --- & --- \\
+IPCA L11 & 0,264** & 0,240** & 0,124 & 0,045 & --- & --- \\
+IPCA L12 & -0,534*** & -0,542*** & -1,070*** & -1,101*** & --- & --- \\
+PC1 & --- & -0,065 & --- & -0,135 & --- & -0,253 \\
+PC2 & --- & 0,069* & --- & 0,222** & --- & 0,532** \\
+PC3 & --- & -0,092 & --- & -0,220 & --- & -0,452 \\
+PC4 & --- & -0,067 & --- & -0,217 & --- & -0,562* \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] A variável dependente é a variação acumulada do IPCA dessazonalizado nos h meses subsequentes.
+
+\par
+\noindent [2] O modelo AR inclui apenas defasagens do IPCA; o ARX acrescenta os quatro primeiros componentes principais em valor contemporâneo.
+
+\par
+\noindent [3] O número de defasagens segue a seleção sequencial descrita na Seção 4.2.1.
+
+\par
+\noindent [4] Erros-padrão robustos à heterocedasticidade e autocorrelação segundo Newey e West (1987), com janela h $-$ 1.
+
+\par
+\noindent [5] *** p < 0,01; ** p < 0,05; * p < 0,10. O traço indica variável não incluída na especificação.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}

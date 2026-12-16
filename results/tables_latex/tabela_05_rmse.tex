@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Raiz do erro quadrático médio de previsão}
+\label{tab:rmse}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modelo & $h = 3$ meses & $h = 6$ meses & $h = 12$ meses \\
+\midrule
+AR & 0,491 & 0,988 & 1,895 \\
+ARX (PC10) & 0,501 & 1,006 & 1,796 \\
+ETS & 0,707 & 1,445 & 2,640 \\
+ETSX (PC10) & 0,603 & 1,134 & 1,950 \\
+Naive & 0,742 & 1,627 & 3,221 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{0.85\textwidth}
+\noindent [1] Raiz do erro quadrático médio das previsões fora da amostra, em pontos percentuais.
+
+\par
+\noindent [2] O período de avaliação tem início em fevereiro de 2010, com estimação em janela expansiva.
+
+\par
+\noindent [3] Valores menores indicam maior acurácia preditiva.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}

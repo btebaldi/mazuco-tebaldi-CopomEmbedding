@@ -1,0 +1,46 @@
+\begin{table}[H]
+\centering
+\caption{Avaliação fora da amostra: MSFE ratio e teste Diebold-Mariano}
+\label{tab:msfedm}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Modelo & Ratio & p-valor & Ratio & p-valor & Ratio & p-valor \\
+\midrule
+\multicolumn{7}{l}{\textit{Painel A --- MSFE ratio em relação ao AR (benchmark)}} \\
+\addlinespace[2pt]
+AR (benchmark) & 1,000 &  & 1,000 &  & 1,000 &  \\
+ETS & 2,076* & [0,000] & 2,140* & [0,000] & 1,941* & [0,006] \\
+ETSX (PC10) & 1,510* & [0,004] & 1,318 & [0,102] & 1,059 & [0,761] \\
+Naive & 2,286* & [0,000] & 2,713* & [0,000] & 2,889* & [0,000] \\
+\midrule
+\multicolumn{7}{l}{\textit{Painel B --- MSFE ratio em relação ao ARX (PC10)}} \\
+\addlinespace[2pt]
+ARX (PC10) & 1,000 &  & 1,000 &  & 1,000 &  \\
+ETS & 1,994* & [0,000] & 2,064* & [0,003] & 2,160* & [0,003] \\
+ETSX (PC10) & 1,450* & [0,012] & 1,271 & [0,191] & 1,179 & [0,306] \\
+Naive & 2,196* & [0,000] & 2,617* & [0,000] & 3,215* & [0,000] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] MSFE ratio é a razão entre o erro quadrático médio do modelo e o do benchmark.
+
+\par
+\noindent [2] Razões inferiores à unidade indicam erro inferior ao do benchmark.
+
+\par
+\noindent [3] O asterisco indica rejeição da hipótese de igual acurácia preditiva pelo teste de Diebold e Mariano (1995) ao nível de 10\%.
+
+\par
+\noindent [4] Correção HAC de Newey e West (1987) com janela h $-$ 1. Valores-p entre colchetes.
+
+\par
+\noindent [5] A comparação entre AR e ARX, por envolver modelos aninhados, é reportada na Tabela 7.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}

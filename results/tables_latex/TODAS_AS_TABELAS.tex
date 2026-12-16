@@ -1,0 +1,281 @@
+% ====================================================================
+% TABELAS DA DISSERTAÇÃO — código LaTeX
+% Gerado automaticamente. Copie cada bloco para o
+% ponto desejado do capítulo correspondente.
+% ====================================================================
+
+% ---------- Estatísticas descritivas ----------
+\begin{table}[H]
+\centering
+\caption{Estatísticas descritivas}
+\label{tab:descritivas}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variável & N & Média & Desv. pad. & Mínimo & Máximo \\
+\midrule
+\multicolumn{6}{l}{\textit{Painel A --- Variáveis dependentes}} \\
+\addlinespace[2pt]
+Inflação acumulada em 3 meses (\%) & 311 & 1,352 & 0,689 & -0,509 & 4,289 \\
+Inflação acumulada em 6 meses (\%) & 308 & 2,725 & 1,225 & -0,718 & 7,364 \\
+Inflação acumulada em 12 meses (\%) & 302 & 5,564 & 2,076 & 0,900 & 10,956 \\
+\midrule
+\multicolumn{6}{l}{\textit{Painel B --- Variáveis explicativas}} \\
+\addlinespace[2pt]
+IPCA dessazonalizado (\% m/m) & 314 & 0,449 & 0,277 & -0,270 & 1,660 \\
+PC1 (indicador textual) & 314 & 0,003 & 1,002 & -0,602 & 9,369 \\
+PC2 (indicador textual) & 314 & -0,093 & 1,038 & -1,654 & 2,647 \\
+PC3 (indicador textual) & 314 & 0,124 & 0,906 & -7,806 & 1,757 \\
+PC4 (indicador textual) & 314 & 0,091 & 0,940 & -3,253 & 4,717 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] A variável dependente é a variação acumulada do IPCA dessazonalizado nos h meses subsequentes, conforme definida na Seção 3.3.
+
+\par
+\noindent [2] Os componentes principais são padronizados e estimados sobre a amostra completa; o exercício de previsão fora da amostra emprega estimação recursiva, descrita na Seção 4.1.5.
+
+\par
+\noindent [3] O primeiro e o terceiro componentes apresentam distribuição assimétrica, com observações atípicas concentradas nos anos de 2000 e 2001.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- Variância explicada ----------
+\begin{table}[H]
+\centering
+\caption{Variância explicada pelos componentes principais}
+\label{tab:variancia}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Componente & Variância explicada & Variância acumulada \\
+\midrule
+PC1 & 58,31\% & 58,31\% \\
+PC2 & 37,00\% & 95,31\% \\
+PC3 & 1,28\% & 96,60\% \\
+PC4 & 0,72\% & 97,32\% \\
+PC5 & 0,52\% & 97,83\% \\
+PC6 & 0,42\% & 98,26\% \\
+PC7 & 0,33\% & 98,59\% \\
+PC8 & 0,27\% & 98,85\% \\
+PC9 & 0,14\% & 98,99\% \\
+PC10 & 0,11\% & 99,11\% \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{0.75\textwidth}
+\noindent [1] Decomposição em componentes principais estimada sobre os vetores de dimensão 100 dos 233 documentos da amostra.
+
+\par
+\noindent [2] Reportados os dez primeiros componentes.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- Coeficientes AR vs ARX ----------
+\begin{table}[H]
+\centering
+\caption{Coeficientes estimados: AR e ARX}
+\label{tab:coeficientes}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Variável & AR & ARX & AR & ARX & AR & ARX \\
+\midrule
+Constante & 0,424*** & 0,588*** & 1,240*** & 1,720*** & 3,128*** & 4,169*** \\
+IPCA L0 & 1,298*** & 1,217*** & 1,942*** & 1,712*** & 2,408*** & 1,887*** \\
+IPCA L1 & 0,655*** & 0,623*** & 0,703*** & 0,624*** & 1,499*** & 1,315*** \\
+IPCA L2 & 0,043 & 0,025 & -0,036 & -0,083 & 0,147 & -0,011 \\
+IPCA L3 & -0,309** & -0,315** & -0,482** & -0,501** & -0,250 & -0,312 \\
+IPCA L4 & -0,317** & -0,340** & -0,234 & -0,308 & 0,001 & -0,173 \\
+IPCA L5 & -0,099 & -0,134 & 0,012 & -0,097 & 0,682** & 0,458 \\
+IPCA L6 & 0,052 & 0,031 & 0,594** & 0,535** & 0,738** & 0,670** \\
+IPCA L7 & 0,335** & 0,317** & 0,723*** & 0,673*** & 0,770*** & 0,651*** \\
+IPCA L8 & 0,215 & 0,194 & 0,689*** & 0,627*** & 0,061 & -0,170 \\
+IPCA L9 & 0,461*** & 0,448*** & 0,461** & 0,431** & -0,580 & -0,814 \\
+IPCA L10 & 0,023 & 0,011 & -0,080 & -0,123 & --- & --- \\
+IPCA L11 & 0,264** & 0,240** & 0,124 & 0,045 & --- & --- \\
+IPCA L12 & -0,534*** & -0,542*** & -1,070*** & -1,101*** & --- & --- \\
+PC1 & --- & -0,065 & --- & -0,135 & --- & -0,253 \\
+PC2 & --- & 0,069* & --- & 0,222** & --- & 0,532** \\
+PC3 & --- & -0,092 & --- & -0,220 & --- & -0,452 \\
+PC4 & --- & -0,067 & --- & -0,217 & --- & -0,562* \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] A variável dependente é a variação acumulada do IPCA dessazonalizado nos h meses subsequentes.
+
+\par
+\noindent [2] O modelo AR inclui apenas defasagens do IPCA; o ARX acrescenta os quatro primeiros componentes principais em valor contemporâneo.
+
+\par
+\noindent [3] O número de defasagens segue a seleção sequencial descrita na Seção 4.2.1.
+
+\par
+\noindent [4] Erros-padrão robustos à heterocedasticidade e autocorrelação segundo Newey e West (1987), com janela h $-$ 1.
+
+\par
+\noindent [5] *** p < 0,01; ** p < 0,05; * p < 0,10. O traço indica variável não incluída na especificação.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- Medidas de ajuste ----------
+\begin{table}[H]
+\centering
+\caption{Medidas de ajuste dentro da amostra}
+\label{tab:ajuste}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Medida & AR & ARX & AR & ARX & AR & ARX \\
+\midrule
+$R^2$ & 0,510 & 0,537 & 0,372 & 0,441 & 0,270 & 0,407 \\
+$R^2$ ajustado & 0,488 & 0,509 & 0,343 & 0,407 & 0,244 & 0,378 \\
+AIC & 445,8 & 437,0 & 854,7 & 828,0 & 1192,0 & 1138,9 \\
+BIC & 497,6 & 503,6 & 906,4 & 894,4 & 1232,5 & 1194,1 \\
+Observações & 299 & 299 & 296 & 296 & 293 & 293 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] Medidas de ajuste das especificações reportadas na Tabela 3, estimadas sobre a amostra completa.
+
+\par
+\noindent [2] AIC e BIC denotam os critérios de informação de Akaike e bayesiano, respectivamente.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- RMSE por modelo ----------
+\begin{table}[H]
+\centering
+\caption{Raiz do erro quadrático médio de previsão}
+\label{tab:rmse}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modelo & $h = 3$ meses & $h = 6$ meses & $h = 12$ meses \\
+\midrule
+AR & 0,491 & 0,988 & 1,895 \\
+ARX (PC10) & 0,501 & 1,006 & 1,796 \\
+ETS & 0,707 & 1,445 & 2,640 \\
+ETSX (PC10) & 0,603 & 1,134 & 1,950 \\
+Naive & 0,742 & 1,627 & 3,221 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{0.85\textwidth}
+\noindent [1] Raiz do erro quadrático médio das previsões fora da amostra, em pontos percentuais.
+
+\par
+\noindent [2] O período de avaliação tem início em fevereiro de 2010, com estimação em janela expansiva.
+
+\par
+\noindent [3] Valores menores indicam maior acurácia preditiva.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- MSFE ratio e teste DM ----------
+\begin{table}[H]
+\centering
+\caption{Avaliação fora da amostra: MSFE ratio e teste Diebold-Mariano}
+\label{tab:msfedm}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Modelo & Ratio & p-valor & Ratio & p-valor & Ratio & p-valor \\
+\midrule
+\multicolumn{7}{l}{\textit{Painel A --- MSFE ratio em relação ao AR (benchmark)}} \\
+\addlinespace[2pt]
+AR (benchmark) & 1,000 &  & 1,000 &  & 1,000 &  \\
+ETS & 2,076* & [0,000] & 2,140* & [0,000] & 1,941* & [0,006] \\
+ETSX (PC10) & 1,510* & [0,004] & 1,318 & [0,102] & 1,059 & [0,761] \\
+Naive & 2,286* & [0,000] & 2,713* & [0,000] & 2,889* & [0,000] \\
+\midrule
+\multicolumn{7}{l}{\textit{Painel B --- MSFE ratio em relação ao ARX (PC10)}} \\
+\addlinespace[2pt]
+ARX (PC10) & 1,000 &  & 1,000 &  & 1,000 &  \\
+ETS & 1,994* & [0,000] & 2,064* & [0,003] & 2,160* & [0,003] \\
+ETSX (PC10) & 1,450* & [0,012] & 1,271 & [0,191] & 1,179 & [0,306] \\
+Naive & 2,196* & [0,000] & 2,617* & [0,000] & 3,215* & [0,000] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] MSFE ratio é a razão entre o erro quadrático médio do modelo e o do benchmark.
+
+\par
+\noindent [2] Razões inferiores à unidade indicam erro inferior ao do benchmark.
+
+\par
+\noindent [3] O asterisco indica rejeição da hipótese de igual acurácia preditiva pelo teste de Diebold e Mariano (1995) ao nível de 10\%.
+
+\par
+\noindent [4] Correção HAC de Newey e West (1987) com janela h $-$ 1. Valores-p entre colchetes.
+
+\par
+\noindent [5] A comparação entre AR e ARX, por envolver modelos aninhados, é reportada na Tabela 7.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
+
+% ---------- Clark-West (AR vs ARX) ----------
+\begin{table}[H]
+\centering
+\caption{Teste de Clark e West: AR versus ARX}
+\label{tab:clarkwest}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 3$ meses} & \multicolumn{2}{c}{$h = 6$ meses} & \multicolumn{2}{c}{$h = 12$ meses} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Componentes & Ratio & p-valor & Ratio & p-valor & Ratio & p-valor \\
+\midrule
+PC1 & 0,9997 & [0,423] & 1,0002 & [0,441] & 1,0089 & [0,834] \\
+PC1--PC4 & 1,0848 & [0,115] & 1,0762* & [0,085] & 0,9537* & [0,041] \\
+PC1--PC10 & 1,0410* & [0,010] & 1,0367* & [0,018] & 0,8984* & [0,010] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize\begin{minipage}{\textwidth}
+\noindent [1] MSFE ratio é a razão entre o erro quadrático médio da especificação ARX e o do benchmark autorregressivo, por número de componentes principais incluídos.
+
+\par
+\noindent [2] Razões inferiores à unidade indicam erro inferior ao do benchmark.
+
+\par
+\noindent [3] O asterisco indica rejeição da hipótese de ausência de conteúdo preditivo pelo teste de Clark e West (2007) ao nível de 10\%, em teste unilateral.
+
+\par
+\noindent [4] Correção HAC de Newey e West (1987) com janela h $-$ 1. Valores-p entre colchetes.
+
+\par
+\noindent [5] A rejeição pode ocorrer com razão superior à unidade, situação que indica sinal preditivo de magnitude insuficiente para compensar, na amostra, o custo de estimação dos parâmetros adicionais.
+
+\par
+\end{minipage}
+\end{flushleft}
+\end{table}
