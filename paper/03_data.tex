@@ -1,0 +1,100 @@
+\section{Data}\label{sec:data}
+
+This paper uses two main datasets. The first is a corpus\footnote{In natural language processing, a \textit{corpus} (plural: \textit{corpora}) is the organized collection of texts used as the dataset for analysis.} made up of the minutes of the Monetary Policy Committee of the Central Bank of Brazil. The second is the monthly series of the core inflation, an exclusion-based core of the Broad National Consumer Price Index (IPCA) computed by the Central Bank of Brazil. This section describes the origin, treatment and matching of the two sources.
+
+\subsection{Minutes of the Monetary Policy Committee}\label{sec:data-minutes}
+
+The corpus consists of the minutes of Copom, in their official English-language version, available on the Central Bank of Brazil's website. The choice of the English version follows the strategy of \citet{araujo2025} and is justified on two grounds. First, it allows the direct application of natural language processing tools developed primarily for that language. Second, it ensures greater comparability with the international literature. We acknowledge that this choice is not without cost: as a translation of the original Portuguese text, the English version may not fully preserve certain linguistic nuances, such as the degree of emphasis, hedging, or connotation conveyed by specific word choices in the native-language minutes. We deliberately accept this potential loss of nuance in exchange for a methodology that is replicable, relies on well-established tools, and yields results directly comparable to those reported for other central banks. Moreover, because the English version is an official translation produced by the Central Bank itself, rather than a machine or third-party translation, we expect any such distortions to be limited and unsystematic.
+
+The minutes were collected automatically, in three steps. First, a web-scraping routine goes through the catalog of minutes on the Central Bank's website and identifies the page corresponding to each meeting. Next, the official PDF\footnote{Stands for Portable Document Format, a universal file format developed by Adobe in 1993 that displays documents.} file containing the full text of the minutes is located on each page. Finally, the text content of each file is extracted automatically. In the resulting dataset, each observation corresponds to one set of minutes and contains the extracted text, the release date, the address of the source page and the address of the PDF file.
+
+The sample comprises 233 Copom minutes published between January 2000 and September 2025. The starting point is dictated by data availability: although the Copom was created in June 1996 and the inflation targeting regime was adopted in June 1999, the Central Bank of Brazil provides English versions of the minutes only from January 2000 onward. This choice has the added advantage of confining the sample to a single monetary policy regime.
+
+The coverage of the dataset was checked against the actual calendar of Committee meetings; the Committee met monthly until 2005 and has held eight meetings a year since 2006. Every meeting in the period has corresponding minutes in the dataset, so no documents were lost in the collection and text extraction process. The documents in excess of the regular calendar correspond to extraordinary meetings called outside the regular schedule, such as the one held in October 2002 during that year's episode of sharp exchange rate depreciation.
+
+It is worth noting that we found a single document in the corpus does not correspond to meeting minutes: a notice announcing a change to the Committee's calendar, published on 19 January 2000 and catalogued by the Central Bank in the same section as the minutes. This document is substantially shorter than the others, at roughly one fifth of the median length of the corpus, and accounts for 0.43\% of the sample. Since it predates the start of the out-of-sample evaluation window, it has no influence on the reported results.
+
+\subsection{Construction of the text corpus}\label{sec:data-corpus}
+
+From the extracted texts, a corpus was built in which each document corresponds to an individual observation. The treatment applied comprises three steps.
+
+The first step is the removal of non-informational elements. Converting PDF files to plain text introduces characters that do not belong to the drafted content of the document, such as page-break marks, page numbers, repeated headers and footers, typographic ligatures, non-breaking spaces and control characters. These elements are artifacts of the extraction process and, if kept, would be treated by the algorithm as vocabulary terms, contaminating the estimated representations. Standalone numbers were also removed, since specific numerical values, such as dates, percentages and series codes, carry no semantic content transferable across documents and would only inflate the vocabulary with terms that occur once. Hyphens were converted to spaces, so that compound terms are treated as separate words, and sequences of multiple spaces were collapsed.
+
+The second step is the conversion of the entire text to lowercase. This procedure is necessary, not merely convenient, because distributed representation algorithms treat distinct character strings as distinct terms. Without standardization, ``Inflation'', ``inflation'' and ``INFLATION'' would generate three independent vectors, fragmenting the occurrences of a single concept and degrading the quality of the estimated representation. In institutional corpora, in which the same word frequently appears both in section titles and in the body of the text, this fragmentation would be particularly harmful.
+
+The third step is the segmentation of the documents into lexical units (\textit{tokens}), obtained by splitting the text on whitespace. The result is a dataset in which each document is represented by an ordered sequence of tokens, preserving the structure required to estimate the distributed representation models used in the subsequent steps.
+
+No lemmatization or stemming was applied, nor was there any standardization of plural forms or expansion of abbreviations. This choice is deliberate, since the Word2Vec architecture learns representations from the actual distribution of terms in the corpus, and reducing morphological variants to a canonical form would remove information that the algorithm itself is able to exploit. Terms such as ``inflation'' and ``inflationary'', for example, occur in different syntactic contexts, and preserving this distinction allows the model to estimate a separate vector for each, reflecting the different roles they play in the text.
+
+\subsection{Inflation data}\label{sec:data-inflation}
+
+The variable of interest is core inflation measured by the IPCA-EX0, which we refer to as the core inflation throughout the paper. This measure is derived from the Broad National Consumer Price Index (IPCA\footnote{from the portuguese: Índice Nacional de Preços ao Consumidor Amplo}), computed by the Brazilian Institute of Geography and Statistics (IBGE\footnote{from the portuguese: Instituto Brasileiro de Geografia e Estatística}) and adopted as Brazil's official consumer inflation indicator and as the reference for the inflation targeting regime. The IPCA-EX0 is one of the core inflation measures regularly monitored by the Central Bank of Brazil and is obtained by exclusion: rather than reweighting or trimming the cross-sectional distribution of price changes, it removes two entire blocks from the index, food at home and administered prices \citep{bcb2018,bcb2025}. What remains are the market-determined prices other than food at home, that is, services and industrial goods.
+
+We use the core inflation rather than the headline inflation because the two excluded blocks add variation that a textual indicator of the monetary authority's assessment is unlikely to anticipate. Food at home is highly exposed to weather and commodity price shocks, and administered prices, such as electricity, fuels, public transport fares and health insurance plans, are set or regulated by contracts and government decisions that follow their own rules. Including them would dilute whatever signal the minutes contain about the more persistent component of price dynamics on which monetary policy acts. The choice has a cost: the target of the inflation targeting regime is the headline inflation, so our results speak to the predictability of underlying inflation and not directly to that of the target variable.
+
+We use the series as published, without seasonal adjustment. Excluding food at home removes one of the main sources of seasonality in inflation, but the remaining components still display calendar patterns, such as the concentration of school fee adjustments at the start of the year. These patterns are handled within the forecasting models rather than removed beforehand. Inflation accumulated over twelve months is largely insulated from stable seasonal patterns, since each window covers every calendar month exactly once; residual effects may remain only to the extent that seasonality evolves over time or calendar events shift between months. At three and six months, where the windows cover only part of the year and seasonality is more pronounced, the autoregressive specifications include lags of the monthly change covering the same calendar months a year earlier, which allows them to capture recurring calendar effects. Because the models with and without textual factors share the same autoregressive block, these calendar effects are available to both and cannot by themselves account for an accuracy gain of the model with textual information. Using the unadjusted series also suits the out-of-sample exercise: seasonal adjustment relies on two-sided filters whose factors are revised as new observations arrive, so an adjusted series in its current vintage would embed information from after each forecast date, whereas the published core inflation series is not subject to such revisions.
+
+The monthly change in the core inflation, in decimal form, is denoted by $r$ and defined as follows.
+
+\begin{equation}
+r_t = \frac{P_t}{P_{t-1}} - 1
+\end{equation}
+
+where $P_t$ is the level of the core IPCA in month $t$, obtained by chaining the published monthly changes.
+
+Inflation accumulated over $h$ months, with $h \in \{3, 6, 12\}$, is computed from the core inflation. Denoting by $r_{t}$ the monthly change in the index in month $t$, in decimal form, this measure, which is the dependent variable of the forecasting models when evaluated at $t$, is defined as
+
+\begin{equation}
+\pi^h_t = \left[\prod_{j=0}^{h-1}\left(1 + r_{t-j}\right)\right] - 1
+\end{equation}
+
+\subsection{Matching the datasets and time alignment}\label{sec:data-alignment}
+
+Building the final dataset requires explicit treatment of the frequency mismatch between the two sources. The Copom generally meets eight times a year, at intervals of roughly forty-five days, whereas the core inflation is released monthly. There are, therefore, calendar months for which there are no corresponding minutes.
+
+We adopt the convention that, in months without minutes being released, the information set available to agents remains that of the most recent minutes. Operationally, the value of the textual indicator is held constant from the month in which a set of minutes is released until the month before the next set is released, a procedure known as \textit{last observation carried forward}. This choice reproduces the problem actually faced by an agent forming expectations in real time, since, between two meetings, the most recent textual information about the monetary authority's assessment is necessarily that of the last published minutes. The same procedure is adopted by \citet{montes2016} when building a monthly indicator from the Copom minutes.
+
+In addition, the textual indicator for a given month is built exclusively from minutes released up to that month, without using later documents. This restriction ensures that, in each period, the monthly dataset contains only the information that would actually have been available at that time, a necessary condition for the validity of the out-of-sample forecasting exercise conducted below.
+
+The resulting final dataset contains 314 monthly observations, covering the period from February 2000 to March 2026. The inflation series extends beyond the date of the last minutes because computing the dependent variable in each period $t$ requires the core inflation realizations in the subsequent $h$ months. For a forecast made in September 2025 with a six-month horizon to be evaluated, the core inflation observed up to March 2026 must be available. Without this extension of the inflation series, the last forecast origins in the sample would have no corresponding realization and would be dropped from the evaluation. In the months after the last minutes, the textual indicator remains constant, by the same rule applied to the other intervals between meetings. This extension spans six months, from October 2025 to March 2026, and affects only the last three forecast origins of the three-month horizon.
+
+\begin{table}[ht]
+    \centering
+
+\begin{threeparttable}
+    \caption{Descriptive statistics}
+    \label{tab:descritivas}
+
+    \small
+    \begin{tabular}{lrrrrr}
+    \hline
+    Variable & N & Mean & Std. dev. & Min. & Max. \\
+    \hline \hline
+    \multicolumn{6}{c}{\textit{Panel A --- Dependent variables}} \\
+    % \addlinespace[2pt]
+    3-month accumulated core inflation (\%) & 311 & 1.352 & 0.689 & -0.509 & 4.289 \\
+    6-month accumulated core inflation (\%) & 308 & 2.725 & 1.225 & -0.718 & 7.364 \\
+    12-month accumulated core inflation (\%) & 302 & 5.564 & 2.076 & 0.900 & 10.956 \\
+    \hline
+    \multicolumn{6}{c}{\textit{Panel B --- Explanatory variables}\tnote{1}} \\
+    % \addlinespace[2pt]
+    Core inflation (\% m/m) & 314 & 0.449 & 0.277 & -0.270 & 1.660 \\
+    PC1 (textual indicator) & 314 & 0.003 & 1.002 & -0.602 & 9.369 \\
+    PC2 (textual indicator) & 314 & -0.093 & 1.038 & -1.654 & 2.647 \\
+    PC3 (textual indicator) & 314 & 0.124 & 0.906 & -7.806 & 1.757 \\
+    PC4 (textual indicator) & 314 & 0.091 & 0.940 & -3.253 & 4.717 \\
+    PC5 (textual indicator) & 314 & 0.060 & 0.999 & -5.739 & 3.129 \\
+    PC6 (textual indicator) & 314 & 0.056 & 1.058 & -2.056 & 3.000 \\
+    PC7 (textual indicator) & 314 & -0.034 & 0.922 & -2.474 & 3.039 \\
+    PC8 (textual indicator) & 314 & 0.036 & 0.930 & -2.522 & 7.624 \\
+    PC9 (textual indicator) & 314 & 0.028 & 0.998 & -2.660 & 4.006 \\
+    PC10 (textual indicator) & 314 & 0.019 & 0.969 & -2.501 & 3.227 \\
+    \hline
+    \end{tabular}
+
+    \begin{tablenotes}
+    \footnotesize
+    \item[1] Principal components are standardized; The estimation is described in Section~\ref{sec:recursive-pca}.
+    \end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc} % (Input encoding): source text file uses UTF-8 characters (such as ç, ã, é, ü, or —).
+
+\usepackage[T1]{fontenc} % (Output font encoding): Switches LaTeX's internal font encoding from the older 7-bit OT1 encoding to T1 (Cork encoding, covering Western/Central European Latin characters). Using T1 improves how accented letters are rendered and hyphenated, prevents weird spacing/ligature issues with accented characters, and makes accented words copy/paste and search much more reliably in the generated PDF. 
+
+\usepackage[english]{babel} % : Sets English hyphenation rules and document labels (such as "Table", "Figure", and "References").
+
+% \usepackage{mathptmx} % Uses a PostScript Times clone for text and math. 
+
+\usepackage[margin=3cm]{geometry}
+\usepackage{setspace} % Enables line-spacing commands like \onehalfspacing or \doublespacing, common in drafts and theses.
+
+\usepackage{indentfirst} % Indents the first paragraph after section headings (standard in many humanities/social-science/economics styles, whereas standard LaTeX omits the first indent).
+
+\usepackage{amsmath,amssymb}
+
+% \usepackage{booktabs}
+% Provides publication-quality table rules (\toprule, \midrule, \bottomrule) and cleaner vertical spacing.
+
+% \usepackage{float}
+% Adds the [H] placement specifier to force floats (figure, table) to stay put at that exact spot.
+
+\usepackage{graphicx}
+% Enables \includegraphics for inserting images/charts.
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+% Turns cross-references (\ref, \eqref, \cite) and URLs into clickable PDF links, while hidelinks removes colored boxes/text colors for clean print/journal appearance. (Tip: hyperref usually belongs near the end of the preamble, after most other packages.)
+
+
+% ABNT citation style (abntex2cite) replaced by author-year natbib,
+% the usual convention for English-language economics journals.
+\usepackage[round]{natbib}
+\bibliographystyle{apalike}
+
+\usepackage{threeparttable}
+
+
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+
+    \title{Reading the Copom: Word Embeddings, Central Bank Text and Core Inflation Forecasts in Brazil}
+
+    \author{
+    Jaqueline Mazuco \thanks{São Paulo School of Economics (FGV EESP). E-mail: jackmazuco4@gmail.com}
+    \and
+    Bruno Tebaldi de Queiroz Barbosa\thanks{São Paulo School of Economics (FGV EESP). E-mail:bruno.barbosa@fgv.br}
+    }
+
+\author{
+REDACTED AUTHOR \thanks{REDACTED ASSOCIATION. E-mail: redacted@redacted.com}
+}
+
+    \date{\today}
+
+    
+    \maketitle
+    
+    \begin{abstract}
+    \input{Round6/00_abstract}
+    \end{abstract}
+
+\noindent\small{\textbf{Keywords}: central bank communication; core inflation; inflation forecasting; natural language processing; word embeddings; Copom.}
+
+\noindent\small{\textbf{JEL codes}: E31; E37; E58; C53.}
+\end{titlepage}
+
+\doublespacing
+% \onehalfspacing
+% \newpage
+
+\input{Round6/01_introduction}
+\input{Round6/02_literature}
+\input{Round6/03_data}
+\input{Round6/04_methodology}
+\input{Round6/05_results}
+\input{Round6/05_1_Robustness}
+\input{Round6/06_conclusion}
+\input{Round6/88_Reproduction}
+
+% ───────────────────────────────────────────────
+\bibliography{Round5/bibliography}
+
+\end{document}

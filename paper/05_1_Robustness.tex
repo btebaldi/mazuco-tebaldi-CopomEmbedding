@@ -1,0 +1,99 @@
+\section{Robustness Checks}
+\label{sec:robustness}
+
+This section examines two choices that could drive the results of Section~\ref{sec:results}. The first is the number of principal components in the textual block: the main specification retains ten components, following the cumulative variance criterion of Section~\ref{sec:pca}, and each additional component adds a parameter to be estimated. The second is the training of the word embeddings on the complete corpus, described in Section~\ref{sec:embeddings}: although the principal components and the forecasting models are re-estimated recursively, the word vectors themselves are learned from all the minutes in the sample, including those released after each forecast origin. Section~\ref{sec:rob-components} addresses the first point, and Section~\ref{sec:rob-holdout} addresses the second with a set of minutes that was kept out of every stage of estimation.
+
+\subsection{Number of principal components}\label{sec:rob-components}
+
+Table~\ref{tab:coef-pc4} re-estimates the in-sample specification of Section~\ref{sec:res-insample} with the first four principal components, which jointly account for 97.3\% of the variance of the document vectors. This is also the textual block with which the lag structure was selected in Section~\ref{sec:forecast-model}. The AR columns are identical to those in Table~\ref{tab:coeficientes1} and are repeated for comparison.
+
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+    \caption{Estimated coefficients: AR and ARX with four principal components}
+    \label{tab:coef-pc4}
+    \small
+    
+    \begin{tabular}{l *{3}{|ll}}
+    \hline
+    & \multicolumn{2}{c|}{$h = 3$ months} & \multicolumn{2}{c|}{$h = 6$ months} & \multicolumn{2}{c}{$h = 12$ months} \\
+    Variable\tnote{1} & AR & ARX & AR & ARX & AR & ARX \\
+    \hline
+    Constant & ~0.424 \tiny{***} & ~0.588 \tiny{***} & ~1.240 \tiny{***} & ~1.720 \tiny{***} & ~3.128 \tiny{***} & ~4.169 \tiny{***} \\
+    Core L0 &  ~1.298 \tiny{***} & ~1.217 \tiny{***} & ~1.942 \tiny{***} & ~1.712 \tiny{***} & ~2.408 \tiny{***} & ~1.887 \tiny{***} \\
+    Core L1 &  ~0.655 \tiny{***} & ~0.623 \tiny{***} & ~0.703 \tiny{***} & ~0.624 \tiny{***} & ~1.499 \tiny{***} & ~1.315 \tiny{***} \\
+    Core L2 &  ~0.043            & ~0.025            & -0.036            & -0.083            & ~0.147            & -0.011 \\
+    Core L3 &  -0.309 \tiny{**}  & -0.315 \tiny{**}  & -0.482 \tiny{**}  & -0.501 \tiny{**}  & -0.250            & -0.312 \\
+    Core L4 &  -0.317 \tiny{**}  & -0.340 \tiny{**}  & -0.234            & -0.308            & ~0.001            & -0.173 \\
+    Core L5 &  -0.099            & -0.134            & ~0.012            & -0.097            & ~0.682 \tiny{**}  & ~0.458 \\
+    Core L6 &  ~0.052            & ~0.031            & ~0.594 \tiny{**}  & ~0.535 \tiny{**}  & ~0.738 \tiny{**}  & ~0.670 \tiny{**} \\
+    Core L7 &  ~0.335 \tiny{**}  & ~0.317 \tiny{**}  & ~0.723 \tiny{***} & ~0.673 \tiny{***} & ~0.770 \tiny{***} & ~0.651 \tiny{***} \\
+    Core L8 &  ~0.215            & ~0.194            & ~0.689 \tiny{***} & ~0.627 \tiny{***} & ~0.061            & -0.170 \\
+    Core L9 &  ~0.461 \tiny{***} & ~0.448 \tiny{***} & ~0.461 \tiny{**}  & ~0.431 \tiny{**}  & -0.580            & -0.814 \\
+    Core L10 & ~0.023            & ~0.011            & -0.080            & -0.123            & ---               & --- \\
+    Core L11 & ~0.264 \tiny{**}  & ~0.240 \tiny{**}  & ~0.124            & ~0.045            & ---               & --- \\
+    Core L12 & -0.534 \tiny{***} & -0.542 \tiny{***} & -1.070 \tiny{***} & -1.101 \tiny{***} & ---               & --- \\
+    PC1      & ---               & -0.065            & ---               & -0.135            & ---               & -0.253 \\
+    PC2      & ---               & ~0.069 \tiny{*}   & ---               & ~0.222 \tiny{**}  & ---               & ~0.532 \tiny{**} \\
+    PC3      & ---               & -0.092            & ---               & -0.220            & ---               & -0.452 \\
+    PC4      & ---               & -0.067            & ---               & -0.217            & ---               & -0.562 \tiny{*} \\
+    \hline
+    \end{tabular}
+
+    \begin{tablenotes}
+        \footnotesize
+        \item[1] Core L$j$ denotes the monthly change in the core inflation lagged $j$ months;
+        \item {\tiny***} : $p < 0.01$; {\tiny**} : $p < 0.05$; {\tiny*} : $p < 0.10$.
+        \item \textit{Note}: Heteroskedasticity and autocorrelation robust standard errors as in \citet{newey1987}. Full-sample estimation.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+Two differences from the ten-component specification stand out. The first concerns the autoregressive block. With four components, the coefficients on the core inflation lags remain close to those of AR, and the contemporaneous term and the first lag are significant at 1\% at all horizons. With ten components, by contrast, the first lag loses significance at six and twelve months and the contemporaneous term is significant only at 10\% at twelve months. The attenuation of recent inflation reported in Section~\ref{sec:res-insample} therefore arises only when components five to ten enter the model.
+
+The second difference concerns the textual block, and here the main findings hold. PC2 is positive and significant at all horizons, at 10\% at three months and at 5\% at six and twelve months, and its coefficient increases with the horizon, the same pattern observed with ten components, although with smaller magnitudes. PC4 is significant only at the twelve-month horizon, with a coefficient practically equal to the one estimated with ten components. PC1 is not significant at any horizon in either specification. The only component whose inference changes is PC3, which keeps its negative sign but is no longer significant at any horizon.
+
+When the textual block is reduced to the first component alone, the results reinforce the conclusion that PC1 carries no predictive information, and the autoregressive coefficients are virtually unchanged relative to AR. This is consistent with the out-of-sample evidence in Table~\ref{tab:clarkwest}, where the specification with PC1 alone has mean squared error ratios close to one and the Clark and West test does not reject the null hypothesis at any horizon.
+
+\subsection{Holdout sample with frozen models}\label{sec:rob-holdout}
+
+As discussed in Section~\ref{sec:embeddings}, the Word2Vec model is trained once on the 233 minutes in the sample. Since the training uses no information on inflation, it does not leak the variable to be forecast into the textual factors. It does, however, mean that the vector of each word reflects how that word is used across the whole period, including in minutes released after a given forecast origin. The recursive estimation of the principal components described in Section~\ref{sec:recursive-pca} removes look-ahead from the factor weights but not from the word vectors on which they are computed.
+
+To assess whether this feature drives the results, we reserved the nine sets of Copom minutes released between October 2025 and November 2026, which were not used at any stage of the analysis. The entire procedure is frozen at September 2025: the word embeddings, the principal component loadings and the coefficients of the AR and ARX models are kept at the values estimated on the original sample. Forecasts are produced at every origin from October 2025 onward and evaluated against the core inflation observed up to November 2026. In this exercise, the textual information enters the forecasts without having contributed to the estimation of any component of the model.
+
+Table~\ref{tab:rob-holdout} reports the root mean squared forecast error of AR and of the three ARX configurations, together with the ratio of mean squared errors relative to AR, at the three-month and six-month horizons. The twelve-month horizon is not reported: the holdout period allows only two forecasts at that horizon, made from consecutive origins whose target windows almost entirely overlap, which is too small a sample for any meaningful comparison.
+
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+    \caption{Holdout evaluation with models frozen in September 2025}
+    \label{tab:rob-holdout}
+    \small
+    \begin{tabular}{lrr}
+    \hline
+    & $h = 3$ months & $h = 6$ months \\
+    \hline
+    Forecasts evaluated & 11 & 8 \\
+    \hline
+    \multicolumn{3}{l}{\textit{Panel A --- Root mean squared forecast error (p.p.)}} \\
+    AR              & 0.484 & 0.769 \\
+    ARX (PC1)       & 0.486 & 0.763 \\
+    ARX (PC1--PC4)  & 0.478 & 0.713 \\
+    ARX (PC1--PC10) & 0.469 & 0.689 \\
+    \hline
+    \multicolumn{3}{l}{\textit{Panel B --- MSFE ratio relative to AR}} \\
+    ARX (PC1)       & 1.010 & 0.984 \\
+    ARX (PC1--PC4)  & 0.973 & 0.858 \\
+    ARX (PC1--PC10) & 0.940 & 0.801 \\
+    \hline
+    \end{tabular}
+    \begin{tablenotes}
+    \footnotesize
+    \item \textit{Notes}: Forecast origins from October 2025 onward; realizations of the core inflation up to November 2026. Word embeddings, principal component loadings and regression coefficients are fixed at their September 2025 estimates. Ratios below one indicate a lower mean squared error than AR.
+    \end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+At both horizons, the textual factors reduce the forecast error relative to AR, and the gain grows with the number of components: the specification with the first component alone performs about as well as AR, while the specifications with four and ten components have progressively lower errors. The conclusion is the same: the first component adds essentially nothing, and the predictive information lies in the subsequent components. The holdout result is also more favorable to the textual factors. Since the new minutes did not enter the training of the word embeddings, this gain is not explained by look-ahead in the word vectors.
+
+In sum, the robustness checks support the main qualitative conclusions of the paper. The predictive content of the minutes is not in the first principal component: PC1 is not significant in sample in any specification and adds nothing out of sample, while other components are significant. In minutes never used for estimation, the textual factors lower the forecast error at three and six months, with gains that grow with the number of components.

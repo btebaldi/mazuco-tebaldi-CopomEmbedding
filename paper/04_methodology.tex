@@ -1,0 +1,181 @@
+\section{Methodology}\label{sec:method}
+
+The empirical strategy has two stages. In the first stage, described in Section~\ref{sec:text-method}, the minutes are converted into textual factors by means of word embeddings estimated with Word2Vec and principal component analysis. In the second stage, described in Section~\ref{sec:forecast-method}, these factors are added to an autoregressive forecasting model for core inflation, whose out-of-sample performance is compared with that of a model without textual information and of alternative models.
+
+\subsection{Text analysis methodology}\label{sec:text-method}
+
+The text analysis consists of transforming the content of the Copom minutes into quantitative indicators that summarize the semantic information in the documents, making it usable in inflation forecasting models.
+
+To this end, we follow the methodological steps proposed by \citet{araujo2025}. The methodology is divided into five main steps. The first is text pre-processing. The second is the estimation of word embeddings. The third is the construction of document-level vector representations. The fourth is the extraction of textual factors through principal component analysis. The fifth is the recursive estimation of the factors for the out-of-sample exercise.
+
+\subsubsection{Text pre-processing}\label{sec:preprocessing}
+
+The initial step consists of treating the texts of the minutes; this treatment is described in detail in Section~\ref{sec:data-corpus}. In short, the procedure comprises removing non-informational elements introduced by file conversion, converting the text to lowercase and segmenting the documents into ordered sequences of tokens. No lemmatization or stemming is applied, so as to preserve the morphological variants that the distributed representation algorithm is able to exploit.
+
+\subsubsection{Estimation of word embeddings}\label{sec:embeddings}
+
+The vector representation of words was obtained with the Word2Vec model, as proposed by \citet{mikolov2013}. In this paper, we employ the \textit{Continuous Bag of Words} (CBOW) architecture, which estimates word vectors by predicting a central word from the words surrounding it within a given context window.
+
+The CBOW architecture operates on an auxiliary prediction task: for each position in the text, the model receives as input the words surrounding that position, the context, and seeks to predict which word occupies it. Concretely, given the sequence ``\textit{the committee assessed that inflation expectations remain anchored}'', the model takes the neighboring words of ``\textit{inflation}'' and predicts that term from them. A detailed exposition of the objective function and of the parameter estimation process of the CBOW architecture can be found in \citet{rong2014}.
+
+The essential point is that predicting words is not the goal of the procedure, but only the mechanism through which the representations are learned. At the end of training, the hidden-layer weights associated with each vocabulary term are extracted and become the vector, or embedding, of that word. Since these weights are adjusted so that words occurring in similar contexts generate similar predictions, terms used in similar discursive situations end up receiving nearby vectors in the estimated space. It is in this sense that embeddings are said to capture semantic relations: the proximity between two vectors reflects the similarity of the contexts in which the respective terms are used in the corpus.
+
+It should be emphasized that this learning is entirely unsupervised with respect to the variable of interest. The embeddings are estimated exclusively from the internal structure of the texts, without any information on observed inflation, so that the text representation step does not, by construction, incorporate information about the variable to be forecast.
+
+Formally, the model is estimated on the complete set of texts of the Copom minutes, treating the corpus as a single training base. The main limitation of this design is the size of the training corpus. By the standards of the word embedding literature, the Copom minutes form a relatively small collection of documents, and representations estimated on small corpora tend to be less precise and more sensitive to estimation choices. One way around this limitation would be to borrow information from outside the corpus, for instance by initializing or complementing the embeddings with vectors pre-trained on large general-purpose corpora. This alternative, however, would introduce information from external sources into the textual factors, contaminating them with lexical patterns unrelated to the institutional language of the Copom. We are aware of this trade-off and opt to train the embeddings exclusively on the complete set. Since this training uses no information on the variable to be forecast, the use of the full corpus should not, in principle, affect the outcome of the forecasting exercise. The small size of the corpus nonetheless remains a limitation of the study.
+
+The context window size was set to five words, so that, for each word, up to five words to the left and five words to the right are considered as contextual information. The context window defines how many neighboring words are considered as predictive information at each position in the text and is, therefore, the parameter that determines the extent of the context over which the representations are estimated. With a window of length five, each word is predicted from up to five preceding and five following terms, for a total of up to ten context words per position. The choice of this parameter involves a trade-off known in the literature. Narrower windows favor syntactic relations and immediate co-occurrence, bringing closer the vectors of terms that play similar grammatical roles. Wider windows capture longer-range thematic associations, bringing closer terms that belong to the same semantic field even if they do not occur side by side. Systematic evaluations of word embedding hyperparameters typically consider windows of up to ten words, with five as an intermediate reference value \citep{levy2015, melamud2016}. Five is also the value adopted by \citet{araujo2025}, as well as by several applications of word embeddings to economic and financial texts, such as earnings call transcripts \citep{li2021}, job postings \citep{huang2026}, employee reviews \citep{cai2026} and business news \citep{rahimikia2021}. \citet{cai2026} find that measures built with five-word and ten-word windows have a correlation above 0.97. More broadly, \citet{rodriguez2022} assess parameterization choices for word embeddings systematically and conclude that results are generally robust to variations of this kind.
+
+The dimension of the embedding space is a hyperparameter set before training: it is the number of units in the hidden layer of the network and, therefore, the length of every word vector. Applications with a large corpora commonly use 300 dimensions \citep{li2021,cai2026}, lower dimensions are better suited to small, domain-specific corpora such as the Copom minutes. We set it to 100, as in \citet{araujo2025}. Also, the number of parameters to estimate grows with the dimension, and evidence suggests that gains from larger embeddings are small or even negative beyond moderate sizes \citep{altszyler2018, adewumi2022}.
+
+The embeddings were estimated exclusively on the corpus of Copom minutes, so that the learned representations reflect the specific use of the Central Bank of Brazil's institutional language. Training on this corpus, rather than using pre-trained contextual models such as BERT \citep{devlin2018}, also avoids the look-ahead problem specific to such models: they are estimated on corpora of unknown composition and dating, which may include information posterior to the date of each forecast, and re-estimating them recursively is costly or infeasible. No minimum frequency was imposed for inclusion in the vocabulary, so every word in the corpus is represented. This preserves low-frequency but thematically specific terms of monetary policy vocabulary, at the cost of less precise representations for very rare words.
+
+\subsubsection{Construction of document vector representations}\label{sec:docvectors}
+
+Once the word vectors were estimated, a vector representation was built for each set of Copom minutes. The representative vector of each document is obtained as the simple arithmetic mean of the vectors of the words in that text, considering only words belonging to the vocabulary learned by the Word2Vec model. Averaging word embeddings is a standard way of representing longer texts: simple averages perform comparably to, and often better than, more complex compositional models in sentence and document tasks \citep{wieting2016,shen2018}, and are used in applications to central bank communication \citep{baumgartner2025,araujo2025}. \citet{arora2017} provide a theoretical justification for this procedure based on a latent-variable generative model of text, under which averaged word vectors approximate the underlying topic of the document.
+
+Since the document vector is an average of word vectors, it has the same dimension as the embeddings, so each set of minutes is represented by a 100-dimensional vector. This procedure summarizes the semantic content of each document in a single representation of relatively low dimension. Although simple, it is computationally efficient and tends to produce informative representations when documents belong to a relatively homogeneous thematic domain, as is the case of monetary policy minutes.
+
+The resulting dataset contains, for each set of minutes, the publication date of the document, the address of the source page, the address of the PDF file and the representative vector of the document.
+
+\subsubsection{Extraction of textual factors by principal component}\label{sec:pca}
+
+The document vector representations obtained in the previous step are, by construction, high-dimensional. To make them usable in econometric models, it is necessary to deal with the problems associated with the high dimensionality of the variables, as well as with possible collinearity. To this end, the present study uses Principal Component Analysis (PCA). Extracting principal components from large sets of predictors is established practice in the macroeconomic forecasting literature \citep{stock2002}, and its application to word embeddings is documented by \citet{raunak2019}.
+
+PCA is applied to the matrix formed by the document vectors, in which each row corresponds to a set of minutes and each column to one of the dimensions of the document embedding. The procedure consists of decomposing the covariance matrix of these vectors and identifying orthogonal linear combinations that sequentially maximize the variance explained in the sample.
+
+First, a diagnostic analysis of the proportion of variance explained by each principal component, as well as of the cumulative variance, is carried out in order to assess the relative relevance of the different components. This diagnostic makes it possible to check whether most of the information in the document vectors can be summarized in a small number of latent factors. The principal components extracted by PCA are interpreted as textual factors that summarize the semantic information contained in the Copom minutes.
+
+The number of principal components retained follows a cumulative explained-variance criterion: components are added until the cumulative variance exceeds 99\%. The covariance structure of the document vectors is highly concentrated. The first two components account for 58.3\% and 37.0\% of the total variance, respectively, jointly summarizing 95.3\%, while subsequent components contribute marginal and decreasing shares. The 99\% threshold is reached with ten components (99.1\%), as detailed in Section~\ref{sec:res-factors}. The criterion is conservative: it preserves virtually all the variation in the original representations while reducing the dimension of the problem from one hundred to ten variables, keeping econometric estimation feasible without overparameterization.
+
+The high concentration of variance in the first two factors does not imply, however, that the information relevant for forecasting inflation is equally concentrated. Explained variance and predictive content are distinct properties. A component that accounts for a small share of the total variation in the embeddings may still carry systematic information about inflation dynamics. For this reason, the forecasting exercises are conducted with three alternative specifications, using only the first component, the first four and the first ten, which makes it possible to assess empirically whether the predictive information is concentrated in one dominant factor or spread across multiple latent dimensions.
+
+\subsubsection{Recursive estimation of the principal components}\label{sec:recursive-pca}
+
+The application of principal component analysis described above, when performed on the full sample, is suitable for descriptive purposes but unsuitable for out-of-sample forecasting exercises. The reason is that principal components are linear combinations whose weights derive from the covariance matrix estimated on the whole dataset. A textual factor built in this way for period $t$ incorporates, albeit indirectly, information from documents released after $t$, which violates the informational restriction the forecasting design intends to reproduce, a problem known in the literature as \textit{look-ahead bias}.
+
+To avoid this contamination, the extraction of the textual factors is carried out recursively. At each point in time $t$ of the evaluation period, the principal component decomposition is estimated exclusively on the vectors of documents released up to $t$, and the weights thus obtained are applied to the current document vector to generate the value of the indicator in that period. As the estimation window moves forward, the decomposition is fully re-estimated, so that the factors used in each forecast reflect only the covariance structure observable at the time the forecast is made.
+
+\subsection{Forecasting methodology}\label{sec:forecast-method}
+
+\subsubsection{Forecasting model}\label{sec:forecast-model}
+
+The forecasting analysis starts from an autoregressive model augmented with textual factors. This specification is chosen for its empirical stringency: univariate autoregressive models are, in the inflation forecasting literature, a benchmark that is notoriously hard to beat \citep{stock2007}. \citet{atkeson2001} show that forecasts based exclusively on the recent history of inflation itself are not outperformed by richer macroeconomic models, and \citet{faust2013} systematize this evidence, describing the autoregressive model as a remarkably resilient benchmark. For Brazil, \citet{medeiros2016} evaluate high-dimensional models for forecasting the inflation and find that, although LASSO-based specifications deliver smaller errors at short horizons, the autoregressive benchmark remains the best model in terms of point forecasts at longer horizons.
+
+The benchmark model, hereafter AR, projects inflation accumulated over the subsequent $h$ months exclusively from the history of the core inflation itself:
+
+\begin{equation}
+\pi^h_{t+h} = \alpha + \sum_{j=0}^{p} \beta_j \, r_{t-j} + \varepsilon_{t+h}
+\end{equation}
+
+The augmented model, called ARX, adds to this structure the textual factors extracted from the minutes:
+
+\begin{equation}
+\pi^h_{t+h} = \alpha + \sum_{j=0}^{p} \beta_j \, r_{t-j} + \sum_{i=1}^{k} \sum_{l=0}^{q} \gamma_{i,l} \, PC_{i,t-l} + \varepsilon_{t+h}
+\end{equation}
+where $\pi^h_{t+h}$ denotes accumulated inflation as defined in Section~\ref{sec:data-inflation}, evaluated at $t+h$; $r$ the monthly change in the core inflation, also defined in Section~\ref{sec:data-inflation}; $PC$ is the principal components of the embeddings; $p$ and $q$ are the number of lags in each block of regressors; and $k$ is the number of components retained. The inclusion of the contemporaneous term in both blocks is justified by the timing of the information available at the forecast date, since, at the time the forecast is made, at the end of month $t$, both the core inflation change and the most recent minutes of that month have already been released.
+
+The comparison between AR and ARX is what isolates the informational content of the minutes. Since the two specifications differ only in the presence of the textual factors, any accuracy gain of ARX over AR is attributable to the information extracted from the documents, and not to differences in structure or in the quantitative information set. As discussed in Section~\ref{sec:pca}, the comparison is conducted with one, four and ten components.
+
+The values of $p$ and $q$ are determined by a sequential F-testing procedure with a heteroskedasticity and autocorrelation robust covariance matrix \citep{newey1987}, with a bandwidth of $h-1$ lags. We start from an unrestricted specification with twelve lags of the core inflation and five of the principal components, all in addition to the contemporaneous term. In a first stage, lags of the core inflation are removed sequentially, keeping the textual block fixed, and the joint significance of the restrictions imposed is tested. In a second stage, the procedure is repeated for the principal component block, keeping fixed the number of core inflation lags selected in the previous stage. The selection is carried out with the first four components.
+
+The results indicate retaining twelve core inflation lags for the three-month and six-month horizons and nine lags for the twelve-month horizon. The longer lag structure at the shorter horizons is consistent with the use of a series that is not seasonally adjusted: at three and six months, the target window covers the same calendar months as lags of nine to eleven months earlier, so these lags allow the model to capture recurring calendar effects, which do not affect twelve-month accumulated inflation. For the textual block, the procedure selects zero lags at all horizons, so that only the contemporaneous value of the principal components is retained. This result has a direct economic interpretation, since the most recent minutes summarize the relevant information contained in previous documents, so that lags of communication carry no additional predictive content.
+
+
+\subsubsection{Comparison models}\label{sec:benchmarks}
+
+The assessment of the predictive content of the minutes is not limited to the comparison between AR and ARX. To check the robustness of the results and to place the models' performance relative to established alternatives, the evaluation includes three additional forecasting specifications.
+
+The first is a naive model, hereafter Naive, which serves as the minimum comparison floor. It treats the monthly change in the core inflation as a martingale (a random-walk forecast), so that the best forecast of every future monthly change is the most recently observed one, $\mathbb{E}_t[r_{t+j}] = r_t$ for $j \geq 1$. Compounding this change over the next $h$ months gives:
+
+\begin{equation}
+\hat{\pi}^h_{t+h} = (1 + r_t)^h - 1
+\end{equation}
+
+where $r_t$ is the monthly change in the core inflation in month $t$, in decimal form. The model involves no parameter estimation and serves as a minimum accuracy reference, since any specification that does not beat it cannot be considered informative. Because the series is not seasonally adjusted, the naive forecast also extrapolates any calendar effect present in the most recent month to the whole forecast window.
+
+The second is a exponential smoothing model, or ETS, an acronym referring to the error, trend and seasonal components that define this family of models. Specifications in this class project the series by assigning decreasing weights to past observations, so that more recent information weighs more in the forecast than distant information. In its simplest form, without a trend component, the one-step-ahead forecast is given by
+
+\begin{equation}
+\hat{r}_{t+1|t} = \alpha \, r_t + (1 - \alpha) \, \hat{r}_{t|t-1}, \qquad 0 < \alpha < 1
+\end{equation}
+where $\alpha$ is the smoothing parameter, which governs how fast the weights decay into the past, and $\hat{r}_{t+1|t}$ denotes the forecast of the monthly change for $t+1$ made with information up to $t$. The forecast of accumulated inflation is obtained by compounding the successive monthly projections, following the same multiplicative rule adopted for the dependent variable:
+
+\begin{equation}
+\hat{\pi}^h_{t+h} = \prod_{j=1}^{h} \left(1 + \hat{r}_{t+j|t}\right) - 1
+\end{equation}
+
+The specification is selected automatically in each estimation window, by the Akaike information criterion, among five alternatives that combine additive or multiplicative errors with no trend, additive trend or damped trend. A detailed presentation of the exponential smoothing family and of its state-space formulation can be found in \citet{hyndman2021}. None of the five alternatives includes a seasonal component, even though the core inflation is not seasonally adjusted. ETS is therefore a non-seasonal benchmark, and part of its disadvantage relative to the autoregressive models, which capture calendar effects through their lag structure, may reflect this omission at the three-month and six-month horizons.
+
+The third specification, called ETSX, combines linearly, with equal weights, the forecast of the ETS model and the forecast from an ordinary least squares regression of the dependent variable on the contemporaneous principal components, an established procedure in the forecast combination literature \citep{timmermann2006}.
+
+\begin{equation}
+\hat{\pi}^{h, ETSX}_{t+h} = 0.5 \cdot \hat{\pi}^{h, ETS}_{t+h} + 0.5 \cdot \hat{\pi}^{h, OLS}_{t+h}
+\end{equation}
+
+The underlying intuition is that each component of the combination captures a different dimension of the problem. ETS models the time dynamics of the inflation series, while the regression incorporates the textual signal extracted from the minutes. Using equal weights is a conservative choice that does not favor either source of information a priori, and is supported by the observation, documented by \citet{timmermann2006}, that equal weights often perform comparably to optimized weights in finite samples.
+
+\subsubsection{Model evaluation}\label{sec:evaluation}
+% REVIEW: in the Portuguese version this was an unnumbered \paragraph, but it
+% is referred to elsewhere as "Seção 4.2.2.1", which does not exist. It is
+% promoted here to a numbered subsubsection (4.2.3) and referenced via \ref.
+
+All models are evaluated out of sample, with recursive estimation over an expanding window. At each period $t$ of the evaluation interval, the parameters are estimated exclusively with information available up to $t$, the forecast for $t+h$ is produced, and the estimation window is then expanded by one period, repeating the procedure until the end of the sample. A minimum of one hundred and twenty observations is required for the first estimation, so that the evaluation period starts in February 2010. The number of forecasts generated varies with the horizon, between 182 and 191 observations.
+
+This design reproduces the informational restriction actually faced by a real-time forecaster and is applied consistently to every stage of the forecasting procedure. In addition to parameter estimation, the extraction of the principal components is also re-estimated in each window, as described in Section~\ref{sec:recursive-pca}, so that no step of the procedure incorporates information posterior to the date on which each forecast is made.
+
+Predictive accuracy is measured by the mean squared forecast error (MSFE), computed over the $P$ out-of-sample forecasts:
+
+\begin{equation}
+MSFE = \frac{1}{P} \sum_{i=1}^{P} \left( \pi_{t+h}^{h} - \hat{\pi}_{t+h}^{h} \right)^2
+\end{equation}
+where $\hat{\pi}_{t+h}^{h}$ is the forecast of accumulated inflation. Results are reported in relative terms, as the ratio between the MSFE of the model being evaluated and that of the benchmark model:
+
+\begin{equation}
+\text{MSFE ratio} = \frac{\text{MSFE}_{\text{model}}}{\text{MSFE}_{\text{benchmark}}}
+\end{equation}
+
+Values below one indicate that the model being evaluated has a lower mean squared error than the benchmark; values above one indicate the opposite. The relative ratio is the usual metric in the inflation forecasting literature \citep{stock1999,faust2013}, as it allows the performance of each specification to be compared directly with a common benchmark, regardless of the scale of the forecast variable \citep{hyndman2006}. This metric is also adopted by \citet{araujo2025}. Two panels are reported. In the first, the benchmark is the AR model, the usual benchmark in the literature. In the second, the benchmark is the ARX model, the central model of this paper.
+
+Comparing average errors does not, however, make it possible to distinguish a systematic performance difference from a sampling fluctuation. For this distinction, we use the test of \citet{diebold1995}, which formally evaluates the hypothesis of equal predictive accuracy between two models. Under the null hypothesis, the models compared have equivalent accuracy; under the two-sided alternative, they have different accuracy.
+
+The procedure starts from the series of differences between the squared losses of the two models in each forecast period,
+
+\begin{equation}
+d_t = e_{1,t}^2 - e_{2,t}^2
+\end{equation}
+whose mean indicates which of the two models has the smaller error. The variance of this series is estimated with the \citet{newey1987} correction, which is necessary because forecast errors at horizons longer than one period are autocorrelated by construction. Forecasts made in consecutive months share part of the projected interval, which violates the independence assumption underlying the original formulation of the test. We use a bandwidth equal to $h-1$, proportional to the forecast horizon, so that
+
+\begin{equation}
+\hat{\sigma}^2_{HAC} = \frac{1}{T}\left[\hat{\gamma}_0 + 2\sum_{j=1}^{q}\left(1 - \frac{j}{q+1}\right)\hat{\gamma}_j\right]
+\end{equation}
+
+where $\hat{\gamma}_j$ denotes the autocovariance of order $j$ of the series $d$. The test statistic is the ratio between the mean loss differential and its corrected standard deviation,
+
+\begin{equation}
+DM = \frac{\bar{d}}{\sqrt{\hat{\sigma}^2_{HAC}}}
+\end{equation}
+
+Under the null hypothesis, this statistic converges asymptotically to a standard normal distribution, from which the two-sided p-value is obtained. We adopt a 10\% significance level for rejecting the hypothesis of equal accuracy.
+
+The Diebold-Mariano test assumes that the models being compared are not nested. This condition is satisfied in the comparisons of ARX with Naive, ETS and ETSX, and in the comparison between ETS and ETSX. It is not satisfied, however, in the comparison between AR and ARX, since AR is a special case of ARX, obtained when the textual coefficients are equal to zero.
+
+In this case, the null hypothesis implies that the two models should produce identical forecasts, since they differ only by a block of coefficients that, under this hypothesis, is zero. In practice, however, ARX estimates these coefficients from a finite sample and obtains small but not exactly zero values, which feed into its forecasts. The larger model thus ends up erring slightly more than the smaller one for a reason unrelated to the content of the additional information.
+
+The Diebold-Mariano statistic does not distinguish this source of error from the predictive content one wishes to assess. The test thus becomes biased against rejecting the null hypothesis, failing to detect genuine signal whenever its gain is insufficient to offset the cost of estimating the additional parameters.
+
+For this comparison, we use the test of \citet{clark2007}, which removes this penalty. Define
+
+\begin{equation}
+f_t = \left(\pi_{t+h} - \hat{\pi}^R_{t+h}\right)^2 - \left[\left(\pi_{t+h} - \hat{\pi}^U_{t+h}\right)^2 - \left(\hat{\pi}^R_{t+h} - \hat{\pi}^U_{t+h}\right)^2\right]
+\end{equation}
+
+where $\hat{\pi}^R$ and $\hat{\pi}^U$ denote the forecasts of the restricted and unrestricted models. The third term is the adjustment, which gives back to the unrestricted model the share of error attributable to estimation noise. The statistic follows the same construction as before, as the ratio between the mean of the series and its standard deviation corrected as in \citet{newey1987},
+
+\begin{equation}
+CW = \frac{\bar{f}}{\sqrt{\hat{\sigma}^2_{HAC}}}
+\end{equation}
+
+Unlike the previous one, this test is one-sided. Under the null hypothesis, the textual factors have no predictive content and the AR model is sufficient. Under the alternative hypothesis, the factors add information and ARX has superior accuracy. Large values of the statistic favor the alternative hypothesis.
+
+It should be noted that the test evaluates the presence of predictive content in the population, not the superiority of the unrestricted model in sample mean squared error. The null hypothesis may be rejected even when the error ratio exceeds one, a situation that indicates a predictive signal of insufficient magnitude to offset, in the sample, the cost of estimating additional parameters.
