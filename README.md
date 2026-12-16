@@ -29,6 +29,27 @@ This repository contains the data, code and results needed to reproduce the empi
 
 ---
 
+## How to Cite
+
+If you use data, code or other material from this repository, please cite it as:
+
+
+> Barbosa, B. T. Q. (2026). *Repository of Reading the Copom: Word Embeddings, Central Bank Text and Core Inflation Forecasts in Brazil*. Repositório GitHub. https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding
+
+```bibtex
+@misc{barbosa2026repositoryCopom,
+  author       = {Barbosa, Bruno Tebaldi de Queiroz},
+  title        = {Repository of Reading the Copom: Word Embeddings, Central Bank Text and Core Inflation Forecasts in Brazil},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding}},
+  url          = {https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding},
+  note         = {Data repository. Access in: [date]}
+}
+```
+
+---
+
 ## Article Abstract
 
 Central bank communication has become a policy instrument in its own right, yet little is known about whether it helps forecast the core inflation in emerging economies. We ask whether the minutes of the Monetary Policy Committee (Copom) of the Central Bank of Brazil help forecast core inflation. We estimate word embeddings on the 233 minutes published between 2000 and 2025, extract textual factors by principal components, and add them to an autoregressive benchmark. Out-of-sample forecasts are evaluated at horizons of three, six and twelve months. We discover that the minutes carry information about future inflation, but it improves predictive performance only at the twelve-month horizon, where the mean squared forecast error falls by 5.2% relative to the benchmark. The minutes are therefore a useful input for forecasting core inflation about one year ahead.
@@ -193,61 +214,6 @@ The underlying public data remain subject to the terms of use of their original 
 | R ≥ 4.1 | Scripts in `code/` | Packages: `readxl`, `sandwich` (`install.packages(c("readxl", "sandwich"))`); everything else is base R. |
 | Python ≥ 3.9 (optional) | Reading the `.parquet` files and the Word2Vec model | `pandas`, `pyarrow`, `gensim`. The `.xlsx` copies of the main datasets can be used instead of `.parquet`. |
 | Excel or LibreOffice (optional) | Browsing the result workbooks | — |
-
----
-
-## How to Reproduce the Results
-
-```bash
-git clone https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding.git
-cd mazuco-tebaldi-CopomEmbedding
-
-# 1. In-sample estimation: Tables 3, 4 (10 PCs) and 8 (4 PCs)
-Rscript code/01_in_sample_tables.R
-
-# 2. Out-of-sample evaluation: Table 7 (Clark–West, AR vs. ARX)
-Rscript code/02_out_of_sample_clark_west.R
-```
-
-Both scripts read `data/processed/monthly_text_ipca.xlsx` and save CSV files in `output/`. The second script re-estimates the PCA and the regressions at each of ~190 origins for 3 horizons and 3 PC sets; it runs in under a minute on a standard laptop. Both scripts were tested with R 4.x and reproduce the values reported in the article.
-
-**Upstream steps (pre-computed).** The collection of the minutes, text cleaning, Word2Vec training, PCA and construction of the monthly panel were carried out in Python. Their outputs are provided at each stage in `data/` and `models/`, so the tables can be reproduced from `monthly_text_ipca` without re-running that pipeline.
-
----
-
-## Correspondence between the Article and the Repository
-
-| Article element | Where to find it |
-|---|---|
-| Table 1 – Descriptive statistics | `data/processed/monthly_text_ipca.xlsx`; `results/tables_latex/tabela_01_descritivas.tex` |
-| Table 2 – Variance explained by the principal components | `results/in_sample/pca_explained_variance.xlsx` |
-| Table 3 – Estimated coefficients, AR and ARX (10 PCs) | `code/01_in_sample_tables.R` → `output/table3_coefficients_pc10.csv` |
-| Table 4 – In-sample goodness of fit | `code/01_in_sample_tables.R` → `output/table4_goodness_of_fit_pc10.csv` |
-| Table 5 – Root mean squared forecast error | `results/out_of_sample/oos_all_models.xlsx` |
-| Table 6 – MSFE ratio and Diebold–Mariano test | `results/out_of_sample/oos_all_models.xlsx` |
-| Table 7 – Clark–West test, AR vs. ARX | `code/02_out_of_sample_clark_west.R` → `output/table7_clark_west.csv`; `results/out_of_sample/clark_west_results.xlsx` |
-| Table 8 – Coefficients with four PCs (robustness) | `code/01_in_sample_tables.R` → `output/table3_coefficients_pc4.csv`; `results/in_sample/coeficientes_ar_arx.xlsx` |
-| Table 9 – Holdout evaluation (Oct 2025 – Nov 2026) | Not yet included in this repository |
-| Lag-length selection (Section 4) | `results/lag_selection/` |
-| Word embeddings | `models/`; `data/processed/minutes_doc_embeddings.*` |
-
----
-
-## How to Cite
-
-If you use data, code or other material from this repository, please cite it as:
-
-```bibtex
-@misc{barbosa2026repositoryCopom,
-  author       = {Barbosa, Bruno Tebaldi de Queiroz},
-  title        = {repository of Reading the Copom: Word Embeddings, Central Bank Text and Core Inflation Forecasts in Brazil},
-  year         = {2026},
-  publisher    = {GitHub},
-  howpublished = {\url{https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding}},
-  url          = {https://github.com/btebaldi/mazuco-tebaldi-CopomEmbedding},
-  note         = {Data repository. Access in: [date]}
-}
-```
 
 ---
 
