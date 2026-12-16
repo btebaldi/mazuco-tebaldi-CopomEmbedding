@@ -4,7 +4,7 @@
 
 This repository contains the data, code and results needed to reproduce the empirical analysis of the article *Reading the Copom: Word Embeddings, Central Bank Text and Core Inflation Forecasts in Brazil*, by Jaqueline Mazuco and Bruno Tebaldi de Queiroz Barbosa (São Paulo School of Economics, FGV EESP).
 
-> **Publication status:** working paper, not yet published in a journal. SSRN link: *to be added*.
+> **Publication status:** working paper, not yet published in a journal. [SSRN link](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7826521).
 
 ---
 
