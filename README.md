@@ -134,7 +134,7 @@ Both scripts are run **from the repository root** and write their outputs to `ou
 | `minutes_pca_pc10.parquet` / `.xlsx` | First ten principal components of the document vectors, per set of minutes (full sample). |
 | `pca_components_series.xlsx` | First five principal components per set of minutes. |
 | `minutes_pca_index.parquet` / `.xlsx` | First principal component (`pca1`) and its standardized version (`pca1_std`) per set of minutes. |
-| **`monthly_text_ipca.parquet` / `.xlsx`** | **Main estimation dataset**: 314 monthly observations (Feb 2000 – Mar 2026). Columns: `data` (month); `IPCA_dessaz` (**core inflation IPCA-EX0, % m/m, BCB SGS 11427** — despite the name, the series is *not* seasonally adjusted; it is the dependent-variable source used in the paper); `IPCA_mm` and `IPCA_12m` (headline IPCA, not used in the paper's models); `PC1_std` … `PC10_std` (standardized full-sample PCs); `doc_emb_0` … `doc_emb_99` (document embeddings). Textual variables are carried forward from the latest minutes to months without a meeting. |
+| **`monthly_text_ipca.parquet` / `.xlsx`** | Main estimation dataset: 314 monthly observations (Feb 2000 – Mar 2026). Textual variables are carried forward from the latest minutes to months without a meeting. |
 
 ### `models/` — Word2Vec model
 
